@@ -1,1 +1,1 @@
-* Fix redstone pulse not triggering teleport
+* Update to 26.4.1
