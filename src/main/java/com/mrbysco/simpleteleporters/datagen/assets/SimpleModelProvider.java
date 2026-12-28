@@ -1,6 +1,5 @@
 package com.mrbysco.simpleteleporters.datagen.assets;
 
-import com.mrbysco.simpleteleporters.SimpleTeleporters;
 import com.mrbysco.simpleteleporters.registry.SimpleTeleportersBlocks;
 import com.mrbysco.simpleteleporters.registry.SimpleTeleportersItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -13,7 +12,7 @@ import net.minecraft.data.PackOutput;
 
 public class SimpleModelProvider extends ModelProvider {
 	public SimpleModelProvider(PackOutput output) {
-		super(output, SimpleTeleporters.MOD_ID);
+		super(output);
 	}
 
 	@Override

@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 
 public class SimpleTeleportersAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
-            DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, SimpleTeleporters.MOD_ID);
+            DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SimpleTeleporters.MOD_ID);
 
     public record HearthData(Optional<GlobalPos> boundLocation, int teleportTimer) {
         public static final HearthData DEFAULT = new HearthData(Optional.empty(), 0);

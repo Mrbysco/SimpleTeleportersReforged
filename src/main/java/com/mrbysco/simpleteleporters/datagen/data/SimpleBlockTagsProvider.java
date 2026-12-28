@@ -1,6 +1,5 @@
 package com.mrbysco.simpleteleporters.datagen.data;
 
-import com.mrbysco.simpleteleporters.SimpleTeleporters;
 import com.mrbysco.simpleteleporters.registry.SimpleTeleportersBlocks;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -11,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class SimpleBlockTagsProvider extends BlockTagsProvider {
 	public SimpleBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, SimpleTeleporters.MOD_ID);
+		super(output, lookupProvider);
 	}
 
 	@Override

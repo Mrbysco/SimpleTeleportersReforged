@@ -47,7 +47,7 @@ public class HearthCrystalItem extends Item {
     }
 
     public static void setCharges(ItemStack stack, int charges) {
-        stack.set(SimpleTeleportersComponents.CHARGES, Mth.clamp(charges, 0, MAX_CHARGES));
+        stack.set(SimpleTeleportersComponents.CHARGES, Math.clamp(charges, 0, MAX_CHARGES));
     }
 
     public static void consumeCharge(ItemStack stack) {

@@ -1,5 +1,6 @@
 package com.mrbysco.simpleteleporters.client;
 
+import com.mrbysco.simpleteleporters.SimpleTeleporters;
 import com.mrbysco.simpleteleporters.block.entity.TeleporterBlockEntity;
 import com.mrbysco.simpleteleporters.registry.SimpleTeleportersBlockEntities;
 import com.mrbysco.simpleteleporters.registry.SimpleTeleportersBlocks;
@@ -13,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.DyeColor;
@@ -20,16 +22,27 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.List;
 
 @EventBusSubscriber(Dist.CLIENT)
 public class ClientHandler {
+	public static final DependentDeferredRegister.BlockEntityRenderers BLOCKENTITY_RENDERS = DependentDeferredRegister.createBlockEntityRenderers(SimpleTeleporters.MOD_ID);
+
+	public static final DeferredHolder<?, ?> TELEPORTER = BLOCKENTITY_RENDERS.registerRenderer(SimpleTeleportersBlockEntities.TELEPORTER, TeleporterBER::new);
+
+	public static void init(IEventBus eventBus) {
+		BLOCKENTITY_RENDERS.register(eventBus);
+		eventBus.addListener(ClientHandler::registerBlockColors);
+	}
+
 	@SubscribeEvent
 	public static void onRender(RenderLevelStageEvent.AfterTranslucentBlocks event) {
 		final Minecraft minecraft = Minecraft.getInstance();
@@ -67,10 +80,6 @@ public class ClientHandler {
 		}
 	}
 
-	public static void registerEntityRenders(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerBlockEntityRenderer(SimpleTeleportersBlockEntities.TELEPORTER.get(), TeleporterBER::new);
-	}
-
 	public static void registerBlockColors(RegisterColorHandlersEvent.BlockTintSources event) {
 		event.register(List.of(teleporter()), SimpleTeleportersBlocks.TELEPORTER.get());
 	}
@@ -78,14 +87,14 @@ public class ClientHandler {
 	public static BlockTintSource teleporter() {
 		return new BlockTintSource() {
 			public int color(BlockState state) {
-				return DyeColor.WHITE.getTextureDiffuseColor();
+				return CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE);
 			}
 
 			public int colorInWorld(BlockState state, BlockAndTintGetter level, BlockPos pos) {
 				if (level.getBlockEntity(pos) instanceof TeleporterBlockEntity teleporter) {
-					return teleporter.getColor().getTextureDiffuseColor();
+					return CommonColors.TEXTURE_TINT_COLORS.pick(teleporter.getColor());
 				}
-				return DyeColor.WHITE.getTextureDiffuseColor();
+				return CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.WHITE);
 			}
 		};
 	}

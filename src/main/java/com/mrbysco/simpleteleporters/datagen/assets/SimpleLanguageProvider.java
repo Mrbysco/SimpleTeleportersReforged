@@ -12,7 +12,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class SimpleLanguageProvider extends LanguageProvider {
 	public SimpleLanguageProvider(PackOutput packOutput) {
-		super(packOutput, SimpleTeleporters.MOD_ID, "en_us");
+		super(packOutput, "en_us");
 	}
 
 	@Override

@@ -28,11 +28,11 @@ public class SimpleDataGen {
 
 	@SubscribeEvent
 	public static void gatherData(GatherDataEvent.Client event) {
-		event.createProvider(SimpleBlockTagsProvider::new);
+		event.addProvider(SimpleBlockTagsProvider::new);
 
-		event.createProvider(SimpleLanguageProvider::new);
-		event.createProvider(SimpleSoundProvider::new);
-		event.createProvider(SimpleModelProvider::new);
+		event.addProvider(SimpleLanguageProvider::new);
+		event.addProvider(SimpleSoundProvider::new);
+		event.addProvider(SimpleModelProvider::new);
 
 	}
 }
