@@ -48,12 +48,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 import java.util.Set;
@@ -250,7 +252,8 @@ public class TeleporterBlock extends BaseEntityBlock {
 		return createTickerHelper(type, SimpleTeleportersBlockEntities.TELEPORTER.get(), level.isClientSide() ? null : TeleporterBlockEntity::serverTick);
 	}
 
-	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
+	@Override
+	protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean movedByPiston) {
 		if (!level.isClientSide() && level.getBlockEntity(pos) instanceof TeleporterBlockEntity teleporter) {
 			boolean isPowered = level.hasNeighborSignal(pos);
 			boolean wasPowered = teleporter.wasPowered();
